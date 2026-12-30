@@ -19,7 +19,7 @@ JUMP = 30
 class CrystalCaveThird(arcade.View):
     def __init__(self):
         super().__init__()
-        self.backround = arcade.load_texture(ASSETS / "images" / "backround2.png")
+        self.backround = arcade.load_texture(ASSETS / "images" / "backround3.png")
         self.tile_map = arcade.load_tilemap(ASSETS / "maps" / "level3.tmx", scaling=SCALING)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
         self.map_width = self.tile_map.width * self.tile_map.tile_width * SCALING
