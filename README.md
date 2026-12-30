@@ -16,7 +16,7 @@
 
 | Клавиша | Действие |
 |---|---|
-| ← → или A D | Движение |
+| ← → | Движение |
 | Пробел | Прыжок |
 | Esc | Пауза |
 
@@ -25,23 +25,34 @@
 Нужен установленный Python 3.
 
 ```bash
-pip install arcade
+pip install -r requirements.txt
 python main.py
 ```
 
 ## Структура проекта
 
 ```
-crystal_cave/
+CrystalCave/
+├── assets/
+│   ├── images/
+│   ├── maps/
+│   └── sounds/
+├── entities/
+│   ├── Enemy.py
+│   ├── Gems.py
+│   └── Player.py
+├── levels/
+│   ├── CrystalCaveThird.py
+│   ├── DarkCaveSecond.py
+│   ├── GreenMeadowFirst.py
+│   ├── LevelOver.py
+│   ├── MainMenu.py
+│   └── Pause.py
 ├── main.py
 ├── README.md
-├── requirements.txt
-├── levels/
-└── assets/
-    ├── images/
-    └── sounds/
+└── requirements.txt
 ```
 
 ## Автор
 
-Имя Фамилия
+Тимофей Колесник
