@@ -19,7 +19,7 @@ JUMP = 30
 class DarkCaveSecond(arcade.View):
     def __init__(self):
         super().__init__()
-        self.backround = arcade.load_texture(ASSETS / "images" / "backround2.png")
+        self.backround = arcade.load_texture(ASSETS / "images" / "background2.png")
         self.tile_map = arcade.load_tilemap(ASSETS / "maps" / "level2.tmx", scaling=SCALING)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
         self.map_width = self.tile_map.width * self.tile_map.tile_width * SCALING

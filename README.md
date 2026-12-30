@@ -47,7 +47,8 @@ CrystalCave/
 │   │   │   └── spritesheet-tiles-default.png
 │   │   ├── ui/
 │   │   ├── background1.png
-│   │   └── backround2.png
+│   │   ├── background2.png
+│   │   └── background3.png
 │   ├── maps/
 │   │   ├── level1.tmx
 │   │   ├── level2.tmx
