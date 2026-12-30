@@ -76,7 +76,7 @@ class GreenMeadowFirst(arcade.View):
         hit_enemy = arcade.check_for_collision_with_list(self.player, self.enemy_list)
         if hit_hazard or hit_enemy or self.player.top < 0:
             sounds.play_sfx("sfx_hurt.ogg")
-            self.window.show_view(make_level(3))
+            self.window.show_view(make_level(1))
         elif arcade.check_for_collision_with_list(self.player, self.scene["Exit"]):
             self.window.show_view(LevelOver(1, gems=self.score))
 
