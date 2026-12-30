@@ -16,8 +16,8 @@
 
 | Клавиша | Действие |
 |---|---|
-| ← → | Движение |
-| Пробел | Прыжок |
+| ← → или A D | Движение |
+| Пробел, W или ↑ | Прыжок |
 | Esc | Пауза |
 
 ## Установка и запуск
@@ -35,11 +35,30 @@ python main.py
 CrystalCave/
 ├── assets/
 │   ├── images/
+│   │   ├── enemies/
+│   │   │   ├── slime_walk_a.png
+│   │   │   └── slime_walk_b.png
+│   │   ├── player/
+│   │   │   ├── idle.png
+│   │   │   ├── jump.png
+│   │   │   ├── walk_a.png
+│   │   │   └── walk_b.png
+│   │   ├── tiles/
+│   │   │   └── spritesheet-tiles-default.png
+│   │   ├── ui/
+│   │   ├── background1.png
+│   │   └── backround2.png
 │   ├── maps/
+│   │   ├── level1.tmx
+│   │   ├── level2.tmx
+│   │   ├── level3.tmx
+│   │   └── tiles.tsx
 │   └── sounds/
+│       ├── sfx_gem.ogg
+│       ├── sfx_hurt.ogg
+│       └── sfx_jump.ogg
 ├── entities/
 │   ├── Enemy.py
-│   ├── Gems.py
 │   └── Player.py
 ├── levels/
 │   ├── CrystalCaveThird.py
@@ -47,10 +66,14 @@ CrystalCave/
 │   ├── GreenMeadowFirst.py
 │   ├── LevelOver.py
 │   ├── MainMenu.py
-│   └── Pause.py
+│   ├── Pause.py
+│   └── ui.py
+├── .gitignore
 ├── main.py
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+├── settings.json
+└── sound.py
 ```
 
 ## Автор
