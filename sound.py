@@ -10,14 +10,13 @@ SOUNDS = ROOT / "assets" / "sounds"
 
 class SoundManager:
     def __init__(self):
-        self.volumes = {"music": 0.5, "sfx": 0.7}
+        self.volume = 0.5
         self.cache = {}
         self.music_name = None
         self.music_player = None
         try:
             saved = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
-            for key in self.volumes:
-                self.volumes[key] = max(0.0, min(1.0, float(saved[key])))
+            self.volume = max(0.0, min(1.0, float(saved["volume"])))
         except (OSError, ValueError, KeyError, TypeError):
             pass
 
@@ -30,7 +29,7 @@ class SoundManager:
     def play_sfx(self, name):
         sound = self.load(name)
         if sound:
-            sound.play(volume=self.volumes["sfx"])
+            sound.play(volume=self.volume)
 
     def play_music(self, name):
         if name == self.music_name:
@@ -41,13 +40,13 @@ class SoundManager:
         self.music_name = name
         sound = self.load(name)
         if sound:
-            self.music_player = sound.play(volume=self.volumes["music"], loop=True)
+            self.music_player = sound.play(volume=self.volume, loop=True)
 
-    def change(self, key, delta):
-        self.volumes[key] = round(max(0.0, min(1.0, self.volumes[key] + delta)), 1)
-        if key == "music" and self.music_player:
-            self.music_player.volume = self.volumes[key]
-        SETTINGS_FILE.write_text(json.dumps(self.volumes), encoding="utf-8")
+    def change(self, delta):
+        self.volume = round(max(0.0, min(1.0, self.volume + delta)), 1)
+        if self.music_player:
+            self.music_player.volume = self.volume
+        SETTINGS_FILE.write_text(json.dumps({"volume": self.volume}), encoding="utf-8")
 
 
 sounds = SoundManager()

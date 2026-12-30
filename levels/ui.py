@@ -25,11 +25,11 @@ def make_level(number):
 
 class MenuView(arcade.View):
     title = ""
-    background = (40, 36, 52)
 
     def __init__(self):
         super().__init__()
         self.manager = UIManager()
+        self.sky = arcade.load_texture(IMAGES / "sky.png")
 
     def on_show_view(self):
         self.build()
@@ -73,15 +73,15 @@ class MenuView(arcade.View):
 
         return button
 
-    def volume_row(self, title, key):
+    def volume_row(self):
         row = UIBoxLayout(vertical=False, space_between=10)
         label = UILabel(text="", width=200, align="center", font_size=14, text_color=DARK)
 
         def refresh():
-            label.text = f"{title}: {round(sounds.volumes[key] * 100)}%"
+            label.text = f"Звук: {round(sounds.volume * 100)}%"
 
         def change(delta):
-            sounds.change(key, delta)
+            sounds.change(delta)
             refresh()
 
         refresh()
@@ -90,10 +90,7 @@ class MenuView(arcade.View):
         row.add(self.button("+", lambda: change(0.1), 48))
         return row
 
-    def add_volume(self, box):
-        box.add(self.volume_row("Музыка", "music"))
-        box.add(self.volume_row("Звуки", "sfx"))
-
     def on_draw(self):
-        self.clear(color=self.background)
+        self.clear()
+        arcade.draw_texture_rect(self.sky, self.window.rect, pixelated=True)
         self.manager.draw()

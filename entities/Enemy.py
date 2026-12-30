@@ -7,10 +7,10 @@ IMAGES = Path(__file__).parent.parent / "assets" / "images" / "enemies"
 
 
 class Enemy(arcade.Sprite):
-    def __init__(self, point_a, point_b, speed=80):
+    def __init__(self, point_a, point_b, speed=160):
         self.frames = [arcade.load_texture(IMAGES / f"slime_{n}.png") for n in ("walk_a", "walk_b")]
         self.flipped = [frame.flip_left_right() for frame in self.frames]
-        super().__init__(self.frames[0], scale=0.5)
+        super().__init__(self.frames[0], scale=1)
         self.position = point_a
         self.start = point_a
         self.target = point_b
