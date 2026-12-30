@@ -25,7 +25,7 @@ class GreenMeadowFirst(arcade.View):
         self.player = Player(160, 200)
         self.player_list = arcade.SpriteList()
         self.player_list.append(self.player)
-
+        sounds.play_music("levels.mp3")
         self.enemy_list = arcade.SpriteList()
         for obj in self.tile_map.object_lists["Enemies"]:
             start, end = [(x * SCALING, y * SCALING) for x, y in obj.shape]

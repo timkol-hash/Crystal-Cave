@@ -78,7 +78,7 @@ class MenuView(arcade.View):
         label = UILabel(text="", width=200, align="center", font_size=14, text_color=DARK)
 
         def refresh():
-            label.text = f"Звук: {round(sounds.volume * 100)}%"
+            label.text = f"Музыка: {round(sounds.volume * 100)}%"
 
         def change(delta):
             sounds.change(delta)

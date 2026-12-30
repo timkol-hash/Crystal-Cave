@@ -29,7 +29,7 @@ class SoundManager:
     def play_sfx(self, name):
         sound = self.load(name)
         if sound:
-            sound.play(volume=self.volume)
+            sound.play(volume=5)
 
     def play_music(self, name):
         if name == self.music_name:
