@@ -37,10 +37,8 @@ class GreenMeadowFirst(arcade.View):
         self.camera = arcade.Camera2D()
         self.score = 0
         self.score_text = arcade.Text("Кристаллы: 0", 16, 0, (40, 40, 60), 18)
-        self.keys = set()
 
     def on_show_view(self):
-        self.keys.clear()
         self.player.change_x = 0
 
     def on_draw(self):
@@ -56,9 +54,6 @@ class GreenMeadowFirst(arcade.View):
         self.score_text.draw()
 
     def on_update(self, delta_time):
-        left = arcade.key.LEFT in self.keys or arcade.key.A in self.keys
-        right = arcade.key.RIGHT in self.keys or arcade.key.D in self.keys
-        self.player.change_x = (right - left) * SPEED
         self.physics.update()
         self.player.left = max(0, self.player.left)
         self.player.right = min(self.map_width, self.player.right)
@@ -88,10 +83,20 @@ class GreenMeadowFirst(arcade.View):
     def on_key_press(self, key, modifiers):
         if key == arcade.key.ESCAPE:
             self.window.show_view(Pause(self, 1))
-        elif key in (arcade.key.SPACE, arcade.key.UP, arcade.key.W) and self.physics.can_jump():
+        elif key in (arcade.key.LEFT, arcade.key.A):
+            self.player.change_x = -SPEED
+        elif key in (arcade.key.RIGHT, arcade.key.D):
+            self.player.change_x = SPEED
+        elif key in (arcade.key.UP, arcade.key.W, arcade.key.SPACE) and self.physics.can_jump():
             self.physics.jump(JUMP)
             sounds.play_sfx("sfx_jump.ogg")
-        self.keys.add(key)
+        elif key in (arcade.key.DOWN, arcade.key.S):
+            self.player.change_y = -SPEED
 
     def on_key_release(self, key, modifiers):
-        self.keys.discard(key)
+        if key in (arcade.key.LEFT, arcade.key.A) and self.player.change_x < 0:
+            self.player.change_x = 0
+        elif key in (arcade.key.RIGHT, arcade.key.D) and self.player.change_x > 0:
+            self.player.change_x = 0
+        elif key in (arcade.key.UP, arcade.key.W, arcade.key.SPACE, arcade.key.DOWN, arcade.key.S):
+            self.player.change_y = 0
